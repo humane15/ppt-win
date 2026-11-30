@@ -179,17 +179,25 @@ body[data-slide="0"] .brand{opacity:0;pointer-events:none}
    SLIDE-SPECIFIC
    ===================================================================== */
 /* 1 · Cover */
-.s-cover{padding-top:96px !important}
-.cover-top{display:flex;align-items:center;gap:26px;margin-bottom:44px}
+.s-cover{padding-top:64px !important}
+.s-cover .kicker{margin-bottom:24px}
+.s-cover .logo-slot.big{width:108px;height:108px}
+.cover-top{display:flex;align-items:center;gap:26px;margin-bottom:28px}
 .cover-top .inst b{display:block;font:700 30px/1.1 var(--f-display);letter-spacing:-.01em}
 .cover-top .inst span{display:block;margin-top:8px;font:500 18px/1.3 var(--f-mono);color:var(--alu-ink)}
-.cover-title{font-size:62px;line-height:1.04;letter-spacing:-.035em;max-width:1040px}
-.people{display:flex;gap:18px;margin-top:46px;max-width:1100px}
-.people>div{padding:20px 24px;border-radius:22px;background:var(--card-bg);border:1px solid var(--card-line);backdrop-filter:blur(12px)}
-.people small{display:block;font:600 14px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--alu-ink);margin-bottom:10px}
-.people b{display:block;font:600 26px/1.2 var(--f-display)}
-.people .mono{display:block;margin-top:6px;font-size:18px;color:var(--alu-ink)}
-.cover-foot{position:absolute;left:120px;bottom:84px;font:500 18px/1.5 var(--f-mono);color:var(--alu-ink);max-width:1100px}
+.cover-title{font-size:58px;line-height:1.04;letter-spacing:-.035em;max-width:1040px}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;margin-top:28px;max-width:1120px}
+.people>div{padding:14px 20px;border-radius:20px;background:var(--card-bg);border:1px solid var(--card-line);backdrop-filter:blur(12px)}
+.people>.col2{grid-column:2}
+.people small{display:block;font:600 13px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--alu-ink);margin-bottom:8px}
+.people b{display:block;font:600 23px/1.2 var(--f-display);white-space:nowrap}
+.people .mono{display:block;margin-top:6px;font-size:16px;color:var(--alu-ink)}
+.committee{display:grid;grid-template-columns:repeat(2,minmax(0,430px));gap:12px 16px;margin-top:34px}
+.committee>div{padding:14px 20px;border-radius:18px;background:var(--card-bg);border:1px solid var(--card-line);backdrop-filter:blur(10px)}
+.committee small{display:block;font:600 13px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--alu-ink);margin-bottom:8px}
+.committee b{font:600 23px/1.2 var(--f-display)}
+.committee .nip{display:block;margin-top:6px;font:500 15px/1 var(--f-mono);color:var(--alu-ink);letter-spacing:.02em}
+.cover-foot{position:absolute;left:120px;bottom:62px;font:500 18px/1.5 var(--f-mono);color:var(--alu-ink);max-width:1500px}
 .cover-foot b{color:var(--ink)}
 
 /* 2 · Latar belakang */
@@ -469,17 +477,21 @@ svg.bd,svg.fc{width:100%;height:auto;overflow:visible;font-family:var(--f-body)}
   <div class="kicker" data-anim>Seminar Proposal Tugas Akhir</div>
   <h1 class="title cover-title split">Perancangan Sistem Penyiraman Tanaman Cabai Berbasis ESP32-S3 Menggunakan Artificial Neural Network untuk Prediksi Kebutuhan <span class="accent">Volume</span> Air</h1>
   <div class="people" data-anim>
-    <div><small>Penyaji</small><b>Win Putra Sandi Agung</b><span class="mono">NIM 2004111010038</span></div>
-    <div><small>Pembimbing I</small><b>Aulia Rahman, S.T., M.Sc.</b></div>
-    <div><small>Pembimbing II</small><b>Safrizal, S.T., M.T.</b></div>
+    <div><small>Penyaji</small><b>Win Putra Sandi Agung</b><span class="mono">NPM 2004111010138</span></div>
+    <div><small>Pembimbing I</small><b>Safrizal, S.T., M.T.</b><span class="mono">NIP 19821213 201803 1 001</span></div>
+    <div><small>Pembimbing II</small><b>Aulia Rahman, S.T., M.Sc.</b><span class="mono">NIP 19811102 201212 1 003</span></div>
+    <div class="col2"><small>Penguji I</small><b>Dr. Maulisa Oktiana, S.T.</b><span class="mono">NIP 19901025 202007 2 101</span></div>
+    <div><small>Penguji II</small><b>Ardiansyah, BSEE., M.Sc.</b><span class="mono">NIP 19721226 199201 1 001</span></div>
   </div>
-  <div class="cover-foot" data-anim><b>Program Studi Teknik Komputer</b> · Departemen Teknik Elektro dan Komputer · Fakultas Teknik<br>Universitas Syiah Kuala · Banda Aceh, November 2026</div>
+  <div class="cover-foot" data-anim><b>Ruang Seminar DTEK · Rabu, 2 Desember 2026 · 10.30–12.00 WIB</b><br>Program Studi Teknik Komputer · Departemen Teknik Elektro dan Komputer · Fakultas Teknik · Universitas Syiah Kuala</div>
   <aside class="notes">
-    Assalamualaikum. Selamat pagi Bapak/Ibu penguji dan pembimbing. Saya Win Putra Sandi Agung, NIM 2004111010038,
-    akan menyampaikan proposal tugas akhir berjudul "Perancangan Sistem Penyiraman Tanaman Cabai Berbasis ESP32-S3
-    Menggunakan Artificial Neural Network untuk Prediksi Kebutuhan Volume Air", di bawah bimbingan Bapak Aulia Rahman
-    dan Bapak Safrizal. Inti penelitian ini: bukan hanya menentukan kapan menyiram, tetapi berapa mililiter air yang
-    dibutuhkan, lalu memastikan volume itu benar-benar tercapai.
+    Assalamualaikum warahmatullahi wabarakatuh. Selamat pagi.
+    Yang terhormat Safrizal, S.T., M.T. selaku Pembimbing I; Aulia Rahman, S.T., M.Sc. selaku Pembimbing II;
+    Dr. Maulisa Oktiana, S.T. selaku Penguji I; dan Ardiansyah, BSEE., M.Sc. selaku Penguji II.
+    Saya Win Putra Sandi Agung, NPM 2004111010138, akan menyampaikan proposal tugas akhir berjudul "Perancangan Sistem
+    Penyiraman Tanaman Cabai Berbasis ESP32-S3 Menggunakan Artificial Neural Network untuk Prediksi Kebutuhan Volume Air".
+    Inti penelitian ini: bukan hanya menentukan kapan menyiram, tetapi berapa mililiter air yang dibutuhkan, lalu
+    memastikan volume itu benar-benar tercapai.
   </aside>
 </section>
 
@@ -999,15 +1011,22 @@ svg.bd,svg.fc{width:100%;height:auto;overflow:visible;font-family:var(--f-body)}
 <!-- ======================== PENUTUP ======================== -->
 <section class="end" data-view="end" data-section="Penutup">
   <div class="kicker" data-anim>Penutup</div>
-  <h2 class="title split" style="margin-top:110px">Terima <span class="accent">kasih</span>.</h2>
+  <h2 class="title split" style="margin-top:40px">Terima <span class="accent">kasih</span>.</h2>
   <div class="qa" data-anim><span class="pillv">SESI TANYA JAWAB</span><span class="pill-ghost">Saran &amp; masukan sangat diharapkan</span></div>
+  <div class="committee" data-anim>
+    <div><small>Pembimbing I</small><b>Safrizal, S.T., M.T.</b><span class="nip">NIP 19821213 201803 1 001</span></div>
+    <div><small>Pembimbing II</small><b>Aulia Rahman, S.T., M.Sc.</b><span class="nip">NIP 19811102 201212 1 003</span></div>
+    <div><small>Penguji I</small><b>Dr. Maulisa Oktiana, S.T.</b><span class="nip">NIP 19901025 202007 2 101</span></div>
+    <div><small>Penguji II</small><b>Ardiansyah, BSEE., M.Sc.</b><span class="nip">NIP 19721226 199201 1 001</span></div>
+  </div>
   <div class="who" data-anim>
     <span class="logo-slot" style="width:72px;height:72px"><img data-logo src="Unsyiah-logo.svg" alt="Logo Universitas Syiah Kuala" onerror="this.parentNode.classList.add('missing')"><span class="logo-ph">LOGO</span></span>
-    <span><b>Win Putra Sandi Agung</b><br>NIM 2004111010038 · Teknik Komputer · Universitas Syiah Kuala</span>
+    <span><b>Win Putra Sandi Agung</b><br>NPM 2004111010138 · Teknik Komputer · Universitas Syiah Kuala</span>
   </div>
   <aside class="notes">
-    Demikian proposal tugas akhir yang dapat saya sampaikan. Terima kasih atas perhatian Bapak dan Ibu. Saya membuka sesi
-    tanya jawab, dan saran serta masukan sangat saya harapkan untuk penyempurnaan penelitian ini.
+    Demikian proposal tugas akhir yang dapat saya sampaikan. Terima kasih kepada Safrizal, S.T., M.T. dan
+    Aulia Rahman, S.T., M.Sc. selaku pembimbing, serta Dr. Maulisa Oktiana, S.T. dan Ardiansyah, BSEE., M.Sc. selaku
+    penguji. Saya membuka sesi tanya jawab; saran dan masukan sangat saya harapkan untuk penyempurnaan penelitian ini.
   </aside>
 </section>
 
@@ -1854,7 +1873,7 @@ function main(){
     const mm = new THREE.PointsMaterial({ color: '#9FD6FF', size: 1.4, map: DOT, transparent: true, opacity: 0, depthWrite: false });
     const mist = new THREE.Points(mg, mm); st.pivot.add(mist);
     const mistState = { o: 0 };
-    addLabel(st, anchorAt(st.pivot, 11, 19, 4), 'ESP32-S3 + ANN', '', { when: c => c.view === 'cover' });
+    addLabel(st, anchorAt(st.pivot, -5, 44, 0), 'ESP32-S3 + ANN', '', { side: 'left', when: c => c.view === 'cover' });
     addLabel(st, anchorAt(st.pivot, -5, 38, 3), 'Cabai', 'K_c berubah per fase', { side: 'left', when: c => c.view === 'kc' });
     addLabel(st, anchorAt(st.pivot, -10, 8, 4), 'Prototipe ESP32-S3', 'penyiraman terukur', { side: 'left', when: c => c.view === 'outcome' && c.frag >= 1 });
     addLabel(st, anchorAt(st.pivot, -2, 44, 0), 'Model ANN', 'MAE · RMSE · R²', { side: 'left', when: c => c.view === 'outcome' && c.frag >= 2 });
@@ -2197,7 +2216,7 @@ function main(){
 
   /* ---------------- Sudut kamera per slide (relatif ke stasiun) ---------------- */
   const VIEWS = {
-    'cover':     { st: 'cover',    pos: [-14, 34, 118],  tgt: [-36, 22, 0] },
+    'cover':     { st: 'cover',    pos: [-22, 34, 122],  tgt: [-46, 22, 0] },
     'drops-a':   { st: 'drops',    pos: [18, 38, 104],   tgt: [-26, 22, 0] },
     'drops-b':   { st: 'drops',    pos: [-46, 24, 88],   tgt: [-24, 18, 0] },
     'drops-c':   { st: 'drops',    pos: [30, 72, 64],    tgt: [-20, 8, 0] },
