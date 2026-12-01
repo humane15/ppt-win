@@ -381,7 +381,10 @@ svg.bd,svg.fc{width:100%;height:auto;overflow:visible;font-family:var(--f-body)}
 .kicker .kb::after{content:"·";margin-left:12px;color:var(--alu-ink)}
 
 /* Sistematika */
-.toc{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:24px;margin-top:44px;align-items:start}
+.toc{display:grid;grid-template-columns:1fr 1fr 1.3fr;grid-template-rows:auto 1fr;gap:24px;margin-top:44px;align-items:start}
+/* BAB I & III setinggi dua baris; BAB II dan BAB IV bertumpuk di kolom tengah */
+.toc-col:nth-child(1),.toc-col:nth-child(3){grid-row:span 2}
+.toc-col.solo h3{margin-bottom:0}
 .toc-col{padding:28px 30px}
 .toc-col h3{font-size:32px;margin-bottom:14px}
 .toc-col ol{list-style:none;margin:0;padding:0}
@@ -417,7 +420,7 @@ svg.bd,svg.fc{width:100%;height:auto;overflow:visible;font-family:var(--f-body)}
 .kc-row b{font:600 36px/1 var(--f-mono);letter-spacing:-.03em;text-align:right;white-space:nowrap}
 .kc-axis div{display:flex;justify-content:space-between;font:500 15px var(--f-mono);color:var(--alu-ink)}
 
-/* 3.10 Luaran */
+/* BAB IV · Luaran */
 .out{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:46px;max-width:1240px}
 .out .card p{font-size:29px;line-height:1.4}
 
@@ -498,13 +501,13 @@ svg.bd,svg.fc{width:100%;height:auto;overflow:visible;font-family:var(--f-body)}
 <!-- ======================== SISTEMATIKA ======================== -->
 <section id="s-toc" data-view="amb-toc" data-section="Sistematika">
   <div class="kicker" data-anim>Sistematika Presentasi</div>
-  <h2 class="title md split">Tiga bab, satu <span class="accent">alur</span>.</h2>
+  <h2 class="title md split">Empat bab, satu <span class="accent">alur</span>.</h2>
   <div class="toc" id="toc" data-anim></div>
   <aside class="notes">
     Presentasi ini mengikuti susunan proposal. BAB I Pendahuluan berisi latar belakang, rumusan masalah, tujuan, manfaat,
     dan batasan masalah. BAB II Tinjauan Pustaka membahas penelitian terkait dan kebutuhan air tanaman cabai. BAB III
     Metodologi Penelitian menjelaskan alat dan bahan, perancangan sistem, dataset, penentuan target volume, ANN,
-    flowchart, simulasi cara kerja, rencana pengujian, jadwal, dan luaran.
+    flowchart, simulasi cara kerja, rencana pengujian, dan jadwal. BAB IV memaparkan luaran penelitian.
   </aside>
 </section>
 
@@ -719,7 +722,7 @@ svg.bd,svg.fc{width:100%;height:auto;overflow:visible;font-family:var(--f-body)}
   <div class="bab-no" data-anim>BAB III</div>
   <h2 class="title xl split" data-bab-title></h2>
   <div class="bab-subs" data-anim></div>
-  <aside class="notes">Bab ketiga adalah Metodologi Penelitian: alat dan bahan, perancangan sistem, dataset, penentuan target volume, arsitektur ANN, flowchart, simulasi, rencana pengujian, jadwal, dan luaran.</aside>
+  <aside class="notes">Bab ketiga adalah Metodologi Penelitian: alat dan bahan, perancangan sistem, dataset, penentuan target volume, arsitektur ANN, flowchart, simulasi, rencana pengujian, dan jadwal.</aside>
 </section>
 
 <!-- ======================== 3.1 · ALAT DAN BAHAN ======================== -->
@@ -987,8 +990,8 @@ svg.bd,svg.fc{width:100%;height:auto;overflow:visible;font-family:var(--f-body)}
   </aside>
 </section>
 
-<!-- ======================== 3.10 · LUARAN ======================== -->
-<section data-view="outcome" data-sub="3.10">
+<!-- ======================== BAB IV · LUARAN ======================== -->
+<section data-view="outcome" data-sub="IV">
   <div class="kicker" data-anim></div>
   <h2 class="title md split">Yang akan <span class="accent">dihasilkan</span>.</h2>
   <div class="out">
@@ -1068,8 +1071,9 @@ window.CONFIG = {
     { no: 'III', judul: 'Metodologi Penelitian', sub: [
       ['3.1', 'Alat dan Bahan'], ['3.2', 'Diagram Blok Sistem'], ['3.3', 'Dataset'],
       ['3.4', 'Penentuan Target Volume Air'], ['3.5', 'Arsitektur ANN'], ['3.6', 'Flowchart Perangkat Lunak'],
-      ['3.7', 'Simulasi Cara Kerja Sistem'], ['3.8', 'Rencana Pengujian'], ['3.9', 'Jadwal Penelitian'],
-      ['3.10', 'Luaran Penelitian'] ] }
+      ['3.7', 'Simulasi Cara Kerja Sistem'], ['3.8', 'Rencana Pengujian'], ['3.9', 'Jadwal Penelitian'] ] },
+    // Bab tanpa subbab: slide-nya memakai data-sub="IV" (nomor bab)
+    { no: 'IV', judul: 'Luaran Penelitian', sub: [] }
   ],
 
   // ANN: jumlah neuron hidden untuk visual 3D.
@@ -1168,12 +1172,14 @@ function splitWords(el){
   const subs = {};
   CONFIG.BAB.forEach(b => b.sub.forEach(([no, t]) => { subs[no] = { bab: b.no, no, t }; }));
   document.querySelectorAll('section[data-sub]').forEach(sec => {
-    const s = subs[sec.dataset.sub];
+    const bab = CONFIG.BAB.find(b => b.no === sec.dataset.sub);
+    const s = subs[sec.dataset.sub] || (bab && { bab: bab.no, no: '', t: bab.judul });
     if (!s) { console.warn('Subbab tidak ada di CONFIG.BAB:', sec.dataset.sub); return; }
-    sec.dataset.section = `BAB ${s.bab} · ${s.no} ${s.t}`;
+    const label = s.no ? `${s.no} ${s.t}` : s.t;
+    sec.dataset.section = `BAB ${s.bab} · ${label}`;
     const k = sec.querySelector('.kicker'); if (!k) return;
     const step = k.querySelector('.step');
-    k.innerHTML = `<b class="kb">BAB ${s.bab}</b><span>${s.no} ${s.t}</span>` + (step ? step.outerHTML : '');
+    k.innerHTML = `<b class="kb">BAB ${s.bab}</b><span>${label}</span>` + (step ? step.outerHTML : '');
   });
   document.querySelectorAll('section[data-bab]').forEach(sec => {
     const b = CONFIG.BAB.find(x => x.no === sec.dataset.bab); if (!b) return;
@@ -1186,7 +1192,7 @@ function splitWords(el){
     sec.querySelector('.bab-subs').innerHTML = b.sub.map(([no, t]) => `<span><i>${no}</i>${t}</span>`).join('');
   });
   const toc = document.getElementById('toc');
-  if (toc) toc.innerHTML = CONFIG.BAB.map(b => `<div class="card toc-col"><span class="tag">BAB ${b.no}</span><h3>${b.judul}</h3><ol>${b.sub.map(([no, t]) => `<li><i>${no}</i>${t}</li>`).join('')}</ol></div>`).join('');
+  if (toc) toc.innerHTML = CONFIG.BAB.map(b => `<div class="card toc-col${b.sub.length ? '' : ' solo'}"><span class="tag">BAB ${b.no}</span><h3>${b.judul}</h3>${b.sub.length ? `<ol>${b.sub.map(([no, t]) => `<li><i>${no}</i>${t}</li>`).join('')}</ol>` : ''}</div>`).join('');
 })();
 
 document.querySelectorAll('.split').forEach(splitWords);
